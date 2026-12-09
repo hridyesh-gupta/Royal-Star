@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
@@ -13,7 +13,7 @@ type AuthResponseUser = {
   role: 'ADMIN' | 'CUSTOMER';
 };
 
-export default function LoginPage() {
+function LoginPageContent() {
   const { language } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -152,5 +152,14 @@ export default function LoginPage() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+// useSearchParams() must sit inside <Suspense> so the page can be prerendered.
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginPageContent />
+    </Suspense>
   );
 }

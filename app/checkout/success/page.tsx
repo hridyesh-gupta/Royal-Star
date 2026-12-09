@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Header from '../../../components/Header';
@@ -8,7 +8,7 @@ import Footer from '../../../components/Footer';
 import { useLanguage } from '../../../components/LanguageProvider';
 import { clearCart } from '../../../lib/cart';
 
-export default function CheckoutSuccessPage() {
+function CheckoutSuccessContent() {
   const { language } = useLanguage();
   const searchParams = useSearchParams();
   const sessionId = searchParams.get('session_id');
@@ -52,5 +52,14 @@ export default function CheckoutSuccessPage() {
 
       <Footer />
     </div>
+  );
+}
+
+// useSearchParams() must sit inside <Suspense> so the page can be prerendered.
+export default function CheckoutSuccessPage() {
+  return (
+    <Suspense fallback={null}>
+      <CheckoutSuccessContent />
+    </Suspense>
   );
 }
