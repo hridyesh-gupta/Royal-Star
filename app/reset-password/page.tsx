@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
@@ -13,7 +13,7 @@ type AuthResponseUser = {
   role: 'ADMIN' | 'CUSTOMER';
 };
 
-export default function ResetPasswordPage() {
+function ResetPasswordPageContent() {
   const { language } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -176,5 +176,14 @@ export default function ResetPasswordPage() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+// useSearchParams() must sit inside <Suspense> so the page can be prerendered.
+export default function ResetPasswordPage() {
+  return (
+    <Suspense fallback={null}>
+      <ResetPasswordPageContent />
+    </Suspense>
   );
 }
